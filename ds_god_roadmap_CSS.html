@@ -1,0 +1,1037 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Science God's Roadmap</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@400;500;600;700&family=SF+Pro+Text:wght@400;500;600&display=swap');
+        
+        :root {
+            --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+            --font-text: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+            
+            /* Apple-inspired color palette */
+            --color-bg: #f5f5f7;
+            --color-surface: #ffffff;
+            --color-text-primary: #1d1d1f;
+            --color-text-secondary: #86868b;
+            --color-text-tertiary: #a1a1a6;
+            
+            /* Phase accent colors - refined */
+            --p1-accent: #0071e3;
+            --p1-bg: rgba(0, 113, 227, 0.08);
+            --p2-accent: #34c759;
+            --p2-bg: rgba(52, 199, 89, 0.08);
+            --p3-accent: #af52de;
+            --p3-bg: rgba(175, 82, 222, 0.08);
+            --p4-accent: #ff9500;
+            --p4-bg: rgba(255, 149, 0, 0.08);
+            --p5-accent: #ff2d55;
+            --p5-bg: rgba(255, 45, 85, 0.08);
+            --p6-accent: #64d2ff;
+            --p6-bg: rgba(100, 210, 255, 0.08);
+            --p7-accent: #5856d6;
+            --p7-bg: rgba(88, 86, 214, 0.08);
+            --p8-accent: #8e8e93;
+            --p8-bg: rgba(142, 142, 147, 0.08);
+            
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.04);
+            --shadow-md: 0 4px 24px rgba(0,0,0,0.08);
+            --shadow-lg: 0 12px 48px rgba(0,0,0,0.12);
+            
+            --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+            --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            font-family: var(--font-text);
+            background: var(--color-bg);
+            color: var(--color-text-primary);
+            line-height: 1.47059;
+            letter-spacing: -0.022em;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 120px 20px 80px;
+            max-width: 980px;
+            margin: 0 auto;
+            animation: fadeInUp 1s var(--ease-out-expo) both;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--color-text-secondary);
+            margin-bottom: 20px;
+            padding: 8px 16px;
+            background: rgba(0,0,0,0.03);
+            border-radius: 100px;
+            border: 1px solid rgba(0,0,0,0.06);
+        }
+
+        .hero-badge::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            background: #34c759;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .hero h1 {
+            font-family: var(--font-display);
+            font-size: clamp(40px, 8vw, 80px);
+            font-weight: 700;
+            line-height: 1.05;
+            letter-spacing: -0.03em;
+            margin-bottom: 24px;
+            background: linear-gradient(135deg, #1d1d1f 0%, #434344 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 21px;
+            line-height: 1.381;
+            color: var(--color-text-secondary);
+            max-width: 600px;
+            margin: 0 auto 40px;
+            font-weight: 400;
+        }
+
+        .hero-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 17px;
+            font-weight: 500;
+            color: var(--color-text-primary);
+            text-decoration: none;
+            transition: all 0.3s var(--ease-out-expo);
+        }
+
+        .hero-cta:hover {
+            color: #0071e3;
+            gap: 12px;
+        }
+
+        .hero-cta svg {
+            width: 16px;
+            height: 16px;
+            transition: transform 0.3s var(--ease-spring);
+        }
+
+        .hero-cta:hover svg {
+            transform: translateY(2px);
+        }
+
+        /* Main Container */
+        .roadmap {
+            max-width: 1020px;
+            margin: 0 auto;
+            padding: 0 20px 120px;
+        }
+
+        /* Intro Card */
+        .intro-card {
+            background: var(--color-surface);
+            border-radius: 28px;
+            padding: 48px;
+            margin-bottom: 60px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(0,0,0,0.04);
+            animation: fadeInUp 1s var(--ease-out-expo) 0.1s both;
+        }
+
+        .intro-card p {
+            font-size: 21px;
+            line-height: 1.381;
+            color: var(--color-text-primary);
+            font-weight: 400;
+        }
+
+        .intro-card strong {
+            font-weight: 600;
+            color: var(--color-text-primary);
+        }
+
+        /* Phase Cards */
+        .phase {
+            background: var(--color-surface);
+            border-radius: 28px;
+            margin-bottom: 24px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(0,0,0,0.04);
+            transition: all 0.5s var(--ease-out-expo);
+            animation: fadeInUp 1s var(--ease-out-expo) both;
+        }
+
+        .phase:nth-child(1) { animation-delay: 0.1s; }
+        .phase:nth-child(2) { animation-delay: 0.15s; }
+        .phase:nth-child(3) { animation-delay: 0.2s; }
+        .phase:nth-child(4) { animation-delay: 0.25s; }
+        .phase:nth-child(5) { animation-delay: 0.3s; }
+        .phase:nth-child(6) { animation-delay: 0.35s; }
+        .phase:nth-child(7) { animation-delay: 0.4s; }
+        .phase:nth-child(8) { animation-delay: 0.45s; }
+
+        .phase:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-2px);
+        }
+
+        .phase-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 32px 40px;
+            cursor: pointer;
+            user-select: none;
+            transition: all 0.4s var(--ease-out-expo);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .phase-header::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .phase-header:hover::before {
+            opacity: 1;
+        }
+
+        .p1 .phase-header:hover::before { background: var(--p1-bg); }
+        .p2 .phase-header:hover::before { background: var(--p2-bg); }
+        .p3 .phase-header:hover::before { background: var(--p3-bg); }
+        .p4 .phase-header:hover::before { background: var(--p4-bg); }
+        .p5 .phase-header:hover::before { background: var(--p5-bg); }
+        .p6 .phase-header:hover::before { background: var(--p6-bg); }
+        .p7 .phase-header:hover::before { background: var(--p7-bg); }
+        .p8 .phase-header:hover::before { background: var(--p8-bg); }
+
+        .phase-badge {
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: 700;
+            flex-shrink: 0;
+            transition: all 0.4s var(--ease-spring);
+            position: relative;
+            z-index: 1;
+        }
+
+        .p1 .phase-badge { background: var(--p1-bg); color: var(--p1-accent); }
+        .p2 .phase-badge { background: var(--p2-bg); color: var(--p2-accent); }
+        .p3 .phase-badge { background: var(--p3-bg); color: var(--p3-accent); }
+        .p4 .phase-badge { background: var(--p4-bg); color: var(--p4-accent); }
+        .p5 .phase-badge { background: var(--p5-bg); color: var(--p5-accent); }
+        .p6 .phase-badge { background: var(--p6-bg); color: var(--p6-accent); }
+        .p7 .phase-badge { background: var(--p7-bg); color: var(--p7-accent); }
+        .p8 .phase-badge { background: var(--p8-bg); color: var(--p8-accent); }
+
+        .phase-header:hover .phase-badge {
+            transform: scale(1.1) rotate(-5deg);
+        }
+
+        .phase-title-group {
+            flex: 1;
+            position: relative;
+            z-index: 1;
+        }
+
+        .phase-title {
+            font-family: var(--font-display);
+            font-size: 24px;
+            font-weight: 600;
+            letter-spacing: -0.021em;
+            margin-bottom: 4px;
+            color: var(--color-text-primary);
+        }
+
+        .phase-sub {
+            font-size: 15px;
+            color: var(--color-text-secondary);
+            font-weight: 400;
+        }
+
+        .phase-arrow {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: rgba(0,0,0,0.03);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.4s var(--ease-spring);
+            position: relative;
+            z-index: 1;
+        }
+
+        .phase-arrow svg {
+            width: 14px;
+            height: 14px;
+            color: var(--color-text-secondary);
+            transition: transform 0.4s var(--ease-spring);
+        }
+
+        .phase-header.open .phase-arrow {
+            background: rgba(0,0,0,0.06);
+            transform: rotate(180deg);
+        }
+
+        .phase-header.open .phase-arrow svg {
+            transform: rotate(180deg);
+        }
+
+        /* Phase Body */
+        .phase-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.6s var(--ease-out-expo), opacity 0.4s ease;
+            opacity: 0;
+        }
+
+        .phase-body.open {
+            max-height: 2000px;
+            opacity: 1;
+        }
+
+        .phase-content {
+            padding: 0 40px 40px;
+        }
+
+        /* Topics Grid */
+        .topics {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 16px;
+            margin-bottom: 8px;
+        }
+
+        .topic-card {
+            background: rgba(0,0,0,0.02);
+            border-radius: 16px;
+            padding: 24px;
+            cursor: pointer;
+            transition: all 0.4s var(--ease-out-expo);
+            border: 1px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .topic-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .p1 .topic-card:hover::before { background: var(--p1-bg); opacity: 1; }
+        .p2 .topic-card:hover::before { background: var(--p2-bg); opacity: 1; }
+        .p3 .topic-card:hover::before { background: var(--p3-bg); opacity: 1; }
+        .p4 .topic-card:hover::before { background: var(--p4-bg); opacity: 1; }
+        .p5 .topic-card:hover::before { background: var(--p5-bg); opacity: 1; }
+        .p6 .topic-card:hover::before { background: var(--p6-bg); opacity: 1; }
+        .p7 .topic-card:hover::before { background: var(--p7-bg); opacity: 1; }
+        .p8 .topic-card:hover::before { background: var(--p8-bg); opacity: 1; }
+
+        .topic-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .topic-card.active {
+            background: var(--color-surface);
+            box-shadow: var(--shadow-md);
+            border-color: rgba(0,0,0,0.08);
+        }
+
+        .p1 .topic-card.active { border-color: var(--p1-accent); }
+        .p2 .topic-card.active { border-color: var(--p2-accent); }
+        .p3 .topic-card.active { border-color: var(--p3-accent); }
+        .p4 .topic-card.active { border-color: var(--p4-accent); }
+        .p5 .topic-card.active { border-color: var(--p5-accent); }
+        .p6 .topic-card.active { border-color: var(--p6-accent); }
+        .p7 .topic-card.active { border-color: var(--p7-accent); }
+        .p8 .topic-card.active { border-color: var(--p8-accent); }
+
+        .tc-title {
+            font-family: var(--font-display);
+            font-size: 17px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: var(--color-text-primary);
+            position: relative;
+            z-index: 1;
+        }
+
+        .tc-desc {
+            font-size: 14px;
+            color: var(--color-text-secondary);
+            line-height: 1.4;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Detail Panel */
+        .detail-panel {
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+            transition: all 0.5s var(--ease-out-expo);
+            margin-top: 0;
+        }
+
+        .detail-panel.open {
+            max-height: 800px;
+            opacity: 1;
+            margin-top: 24px;
+        }
+
+        .detail-content {
+            background: rgba(0,0,0,0.02);
+            border-radius: 20px;
+            padding: 32px;
+            border: 1px solid rgba(0,0,0,0.04);
+        }
+
+        .detail-panel h3 {
+            font-family: var(--font-display);
+            font-size: 21px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: var(--color-text-primary);
+            letter-spacing: -0.021em;
+        }
+
+        .detail-panel p {
+            font-size: 15px;
+            line-height: 1.6;
+            color: var(--color-text-secondary);
+            margin-bottom: 16px;
+        }
+
+        .detail-panel p:last-of-type {
+            margin-bottom: 20px;
+        }
+
+        .detail-panel code {
+            font-family: "SF Mono", Monaco, monospace;
+            font-size: 13px;
+            background: rgba(0,0,0,0.06);
+            padding: 2px 6px;
+            border-radius: 6px;
+            color: var(--color-text-primary);
+        }
+
+        .detail-panel strong {
+            color: var(--color-text-primary);
+            font-weight: 600;
+        }
+
+        .pill-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 20px;
+        }
+
+        .pill {
+            font-size: 12px;
+            font-weight: 500;
+            padding: 6px 12px;
+            border-radius: 100px;
+            background: rgba(0,0,0,0.04);
+            color: var(--color-text-secondary);
+            font-family: "SF Mono", Monaco, monospace;
+            letter-spacing: -0.01em;
+            transition: all 0.2s ease;
+        }
+
+        .pill:hover {
+            background: rgba(0,0,0,0.08);
+            transform: translateY(-1px);
+        }
+
+        .ask-btn {
+            margin-top: 24px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            padding: 12px 20px;
+            border-radius: 100px;
+            background: var(--color-text-primary);
+            color: var(--color-surface);
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s var(--ease-out-expo);
+            font-family: inherit;
+        }
+
+        .ask-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+        }
+
+        .ask-btn:active {
+            transform: scale(0.98);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero {
+                padding: 80px 20px 60px;
+            }
+            
+            .intro-card {
+                padding: 32px;
+                border-radius: 24px;
+            }
+            
+            .intro-card p {
+                font-size: 17px;
+            }
+            
+            .phase-header {
+                padding: 24px;
+            }
+            
+            .phase-content {
+                padding: 0 24px 24px;
+            }
+            
+            .topics {
+                grid-template-columns: 1fr;
+            }
+            
+            .detail-content {
+                padding: 24px;
+            }
+        }
+
+        /* Scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(0,0,0,0.15);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(0,0,0,0.25);
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero">
+        <div class="hero-badge">The Complete Guide</div>
+        <h1>Data Science<br>God's Roadmap</h1>
+        <p class="hero-subtitle">A masterclass in becoming exceptional. Every concept here is something I wish I truly understood before touching a single line of code.</p>
+        <a href="#roadmap" class="hero-cta">
+            Begin the journey
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 5v14M19 12l-7 7-7-7"/>
+            </svg>
+        </a>
+    </section>
+
+    <div class="roadmap" id="roadmap">
+        <div class="intro-card">
+            <p><strong>The God's decree:</strong> Click any phase to expand it. Click any topic card to read the deep insight. This isn't just a checklist—it's a philosophy.</p>
+        </div>
+
+        <!-- Phases will be injected here by JavaScript -->
+    </div>
+
+    <script>
+        const phases = [
+            {
+                id:"p1", label:"01", title:"Mathematics & Statistics Foundation",
+                sub:"The bedrock. Skip this and you'll always be a tourist.",
+                topics:[
+                    {
+                        t:"Linear Algebra",
+                        d:"Vectors, matrices, dot products, eigenvalues",
+                        detail:`<p>Every ML operation at its core is matrix multiplication. When you call <code>model.fit(X, y)</code>, you're doing thousands of dot products. Understanding matrix shapes, transpositions, and eigendecomposition tells you <em>why</em> PCA works, why neural networks can be parallelised, and why your GPU matters.</p>
+                        <p><strong>What to really understand:</strong> dot product as similarity, matrix as transformation, eigenvalues as "how much a transformation stretches space."</p>`,
+                        pills:["vectors","dot product","eigenvalues","SVD","PCA math"]
+                    },
+                    {
+                        t:"Probability & Statistics",
+                        d:"Distributions, Bayes, hypothesis testing",
+                        detail:`<p>Without this you're just guessing. P-values, confidence intervals, the Central Limit Theorem — these are the language of uncertainty. Every model output is a probability. Every prediction has a confidence.</p>
+                        <p>Understand Bayes' theorem intuitively: posterior = likelihood × prior / evidence. This is literally what Naive Bayes, probabilistic models, and even neural network softmax outputs are doing.</p>`,
+                        pills:["Bayes theorem","CLT","p-value","distributions","z-score","chi-square"]
+                    },
+                    {
+                        t:"Calculus (Gradients)",
+                        d:"Derivatives, chain rule — the engine of learning",
+                        detail:`<p>You don't need to solve integrals by hand. You need to understand <strong>what a gradient is</strong>: the direction of steepest ascent in a loss surface. Gradient descent goes downhill on that surface to minimise error.</p>
+                        <p>The chain rule is backpropagation. Literally. Understanding d(loss)/d(weight) flowing backward through layers is not magic — it's repeated application of the chain rule.</p>`,
+                        pills:["derivative","partial derivative","chain rule","gradient","Jacobian"]
+                    }
+                ]
+            },
+            {
+                id:"p2", label:"02", title:"Data Wrangling & EDA",
+                sub:"80% of real data science. Learn to love it.",
+                topics:[
+                    {
+                        t:"Missing Data: MCAR, MAR, MNAR",
+                        d:"The holy trinity of missingness — never ignore this",
+                        detail:`<p><strong>MCAR (Missing Completely At Random):</strong> missingness has no pattern. A sensor randomly glitches. Safe to drop rows or impute with mean/median. Rarely true in real life.</p>
+                        <p><strong>MAR (Missing At Random):</strong> missingness depends on <em>other observed</em> variables. E.g. older patients skip weight questions more. You can model the missingness using other columns. Use multiple imputation or model-based imputation.</p>
+                        <p><strong>MNAR (Missing Not At Random):</strong> missingness depends on the missing value itself. E.g. high earners skip salary fields. This is dangerous — naive imputation biases your model. Must model the missingness mechanism explicitly.</p>
+                        <p>The God's rule: always ask "WHY is this data missing?" before touching it.</p>`,
+                        pills:["MCAR","MAR","MNAR","KNN imputation","MICE","mean imputation"]
+                    },
+                    {
+                        t:"Univariate, Bivariate, Multivariate Analysis",
+                        d:"The three lenses of EDA",
+                        detail:`<p><strong>Univariate:</strong> one variable in isolation. Distribution shape, skewness, outliers, range. Tools: histograms, box plots, <code>describe()</code>, KDE plots.</p>
+                        <p><strong>Bivariate:</strong> relationship between two variables. Is income correlated with age? Does churn differ by plan type? Tools: scatter plots, correlation heatmaps, grouped bar charts, Pearson/Spearman correlation.</p>
+                        <p><strong>Multivariate:</strong> many variables simultaneously. Used for feature interaction, dimensionality understanding, collinearity detection. Tools: pair plots, PCA biplots, UMAP, parallel coordinates.</p>`,
+                        pills:["histogram","KDE","scatter plot","heatmap","pair plot","UMAP","PCA"]
+                    },
+                    {
+                        t:"Transformations",
+                        d:"Log, Box-Cox, polynomial — shaping your data",
+                        detail:`<p>Transformations exist because most ML algorithms assume something about the data distribution (normality, linearity, equal variance). Raw data rarely cooperates.</p>
+                        <p><strong>Log transform:</strong> tames right-skewed distributions (income, count data). Turns multiplicative relationships into additive ones.</p>
+                        <p><strong>Box-Cox:</strong> generalized power transform that finds the best lambda to normalise a distribution.</p>
+                        <p><strong>Polynomial features:</strong> create x², x³, x·y to capture non-linear relationships within linear models.</p>`,
+                        pills:["log transform","Box-Cox","polynomial","sqrt transform","yeo-johnson"]
+                    },
+                    {
+                        t:"Scalers: StandardScaler vs MinMaxScaler",
+                        d:"When and why to scale — not interchangeable",
+                        detail:`<p><strong>StandardScaler (Z-score normalisation):</strong> transforms to mean=0, std=1. Preserves outliers. Best for algorithms that assume Gaussian distribution — linear regression, logistic regression, SVM, PCA, neural networks.</p>
+                        <p><strong>MinMaxScaler:</strong> compresses to [0,1] range. Sensitive to outliers (one extreme value compresses everything else). Best for neural networks with bounded activations (sigmoid, tanh), image pixel values, KNN when you want strict range control.</p>
+                        <p><strong>God's rule:</strong> Never scale tree-based models (Decision Trees, Random Forest, XGBoost). They don't need it — they split on thresholds, not distances.</p>`,
+                        pills:["StandardScaler","MinMaxScaler","RobustScaler","fit_transform","test leakage"]
+                    },
+                    {
+                        t:"Data Leakage & Train-Test Contamination",
+                        d:"The silent killer of model validity",
+                        detail:`<p>Data leakage is when information from the future (or from the test set) bleeds into your training process, making your model look better than it actually is.</p>
+                        <p><strong>Test-train contamination:</strong> Scaling your ENTIRE dataset before splitting. You fitted the scaler on test data — the test set's statistics now influence training. Always split FIRST, then fit scalers/encoders on train only, transform test separately.</p>
+                        <p><strong>Target leakage:</strong> including a feature that is a proxy for the label (e.g. "days in hospital" to predict "was hospitalised"). The feature wouldn't exist at prediction time.</p>
+                        <p>Use scikit-learn <code>Pipeline</code> to prevent this architecturally.</p>`,
+                        pills:["Pipeline","train-test split","fit on train only","target leakage","temporal leakage"]
+                    }
+                ]
+            },
+            {
+                id:"p3", label:"03", title:"Classical Machine Learning",
+                sub:"The algorithms that still win on tabular data.",
+                topics:[
+                    {
+                        t:"Linear Regression (deep)",
+                        d:"OLS, assumptions, gradient descent formulation",
+                        detail:`<p>Everyone knows <em>y = mx + b</em>. Few understand it deeply. Linear regression minimises the Sum of Squared Errors (SSE). The analytical solution is the Normal Equation: <code>θ = (XᵀX)⁻¹ Xᵀy</code>. But this fails when XᵀX is singular — that's when regularisation (Ridge/Lasso) saves you.</p>
+                        <p><strong>Assumptions:</strong> linearity, homoscedasticity (constant variance), no multicollinearity, independence of errors. Violating these means your coefficients and standard errors are wrong.</p>
+                        <p><strong>Gradient descent formulation:</strong> iteratively update θ in the direction that reduces MSE. This connects linear regression to every neural network you'll ever train.</p>`,
+                        pills:["OLS","MSE","Normal Equation","Ridge","Lasso","R²","residuals"]
+                    },
+                    {
+                        t:"Logistic Regression (deep)",
+                        d:"Sigmoid, log-odds, decision boundary",
+                        detail:`<p>Despite the name, it's a classification algorithm. It maps a linear combination of features through a sigmoid function to output a probability between 0 and 1.</p>
+                        <p><strong>Sigmoid:</strong> σ(z) = 1/(1+e⁻ᶻ). Squishes any real number to (0,1). The decision boundary is where σ(z) = 0.5, i.e. z = 0.</p>
+                        <p><strong>Loss function:</strong> Binary Cross-Entropy (Log Loss). NOT MSE. Using MSE with sigmoid creates a non-convex surface — gradient descent gets stuck. Log Loss is convex.</p>
+                        <p><strong>Log-odds:</strong> log(p/1-p) = XW. The model is linear in log-odds space. Coefficients represent change in log-odds per unit change in feature.</p>`,
+                        pills:["sigmoid","log loss","binary cross-entropy","log-odds","softmax (multi-class)","regularisation"]
+                    },
+                    {
+                        t:"Loss vs Cost Function",
+                        d:"Individual vs aggregate — not the same thing",
+                        detail:`<p><strong>Loss function:</strong> the error for a single training example. e.g. (yᵢ - ŷᵢ)² for MSE.</p>
+                        <p><strong>Cost function:</strong> the average (or sum) of loss over the entire training set. J(θ) = (1/m)Σ L(yᵢ, ŷᵢ). What gradient descent actually minimises.</p>
+                        <p><strong>Common ones to know:</strong> MSE (regression), MAE (regression, robust to outliers), Binary Cross-Entropy (binary classification), Categorical Cross-Entropy (multi-class), Huber Loss (blend of MSE+MAE), Hinge Loss (SVM).</p>
+                        <p>The choice of loss function is a modelling decision — it encodes what kinds of errors you penalise most.</p>`,
+                        pills:["MSE","MAE","log loss","hinge loss","Huber","cross-entropy","cost vs loss"]
+                    },
+                    {
+                        t:"KNN & Convergence",
+                        d:"Distance-based learning and what convergence means",
+                        detail:`<p><strong>KNN:</strong> K-Nearest Neighbours — no training phase. At prediction time, find K closest training points and take majority vote (classification) or average (regression). The "model" IS the training data.</p>
+                        <p><strong>Why scaling matters CRITICAL here:</strong> KNN uses Euclidean distance. If one feature is in thousands (salary) and another is 0-1 (age normalised), salary will dominate all distance calculations. Always scale before KNN.</p>
+                        <p><strong>Convergence:</strong> In iterative algorithms (gradient descent, EM, k-means), convergence means the parameters stop changing significantly between iterations — the loss has reached a minimum (local or global). You monitor this with a convergence criterion (e.g. change < 1e-6).</p>`,
+                        pills:["Euclidean distance","K selection","elbow method","lazy learner","convergence criterion"]
+                    },
+                    {
+                        t:"GridSearchCV",
+                        d:"Hyperparameter tuning — the right way",
+                        detail:`<p><code>GridSearchCV</code> exhaustively tries every combination of hyperparameters you specify, using cross-validation to evaluate each combo. It prevents you from tuning on the test set (which is leakage).</p>
+                        <p><strong>The danger:</strong> Grid search uses your validation folds from training data. Your final test set must remain completely untouched until you've finished all tuning. If you use test set performance to choose hyperparameters, you've leaked.</p>
+                        <p><strong>Better alternatives:</strong> <code>RandomizedSearchCV</code> (faster for many params), <code>Optuna</code> / Bayesian optimisation (smarter search). Grid search is O(n_params × cv_folds) — gets expensive fast.</p>`,
+                        pills:["GridSearchCV","RandomizedSearchCV","cross-validation","param_grid","refit","best_params_"]
+                    },
+                    {
+                        t:"scikit-learn Pipeline",
+                        d:"The architectural vaccine against data leakage",
+                        detail:`<p>A Pipeline chains preprocessing steps and a final estimator into one object. When you call <code>pipeline.fit(X_train, y_train)</code>, each step is fitted on training data only and its transform is applied. When you call <code>pipeline.predict(X_test)</code>, only transforms (not fits) are applied — no leakage possible.</p>
+                        <pre style="font-size:12px;background:rgba(0,0,0,0.04);padding:16px;border-radius:12px;margin-top:12px;overflow-x:auto;font-family:'SF Mono',monospace">pipe = Pipeline([
+  ('scaler', StandardScaler()),
+  ('pca', PCA(n_components=10)),
+  ('clf', LogisticRegression())
+])</pre>
+                        <p>Combine with <code>ColumnTransformer</code> to apply different transforms to numeric vs categorical columns. This is production-grade code structure.</p>`,
+                        pills:["Pipeline","ColumnTransformer","make_pipeline","fit_transform","GridSearchCV + Pipeline"]
+                    }
+                ]
+            },
+            {
+                id:"p4", label:"04", title:"Neural Networks (from scratch in your head)",
+                sub:"Understand every neuron before using any framework.",
+                topics:[
+                    {
+                        t:"Forward Propagation",
+                        d:"How a prediction is made — layer by layer",
+                        detail:`<p>Forward propagation is the process of computing an output from an input by passing it through each layer sequentially.</p>
+                        <p>For each layer: <code>Z = W·A_prev + b</code> (linear transformation), then <code>A = activation(Z)</code> (non-linear activation). The output of one layer is the input to the next.</p>
+                        <p><strong>Why non-linearity?</strong> Without activation functions, a 100-layer network is mathematically equivalent to a single linear layer. ReLU, sigmoid, tanh, and GELU introduce the non-linearity that lets networks learn complex patterns.</p>
+                        <p>During forward pass you must cache Z and A values at each layer — backpropagation needs them.</p>`,
+                        pills:["Z = WA + b","ReLU","sigmoid","tanh","softmax","activation functions","layer"]
+                    },
+                    {
+                        t:"Backward Propagation",
+                        d:"How a network learns — the chain rule in action",
+                        detail:`<p>Backpropagation computes the gradient of the loss with respect to every weight in the network, using the chain rule of calculus.</p>
+                        <p>Starting from the output loss, it flows backward: <code>dL/dW = dL/dA · dA/dZ · dZ/dW</code>. Each layer receives a gradient from the layer above and passes one to the layer below.</p>
+                        <p><strong>Vanishing gradients:</strong> When using sigmoid/tanh, gradients shrink exponentially as they flow back. Deep networks stop learning. Solution: ReLU activation, batch normalisation, residual connections (ResNets).</p>
+                        <p><strong>Exploding gradients:</strong> Gradients grow exponentially. Solution: gradient clipping.</p>`,
+                        pills:["chain rule","dL/dW","vanishing gradient","exploding gradient","weight update","optimizer"]
+                    },
+                    {
+                        t:"Optimisers",
+                        d:"SGD, Adam, RMSprop — how weights actually update",
+                        detail:`<p><strong>SGD:</strong> update weights using gradient from one mini-batch. Noisy but fast. Learning rate is everything.</p>
+                        <p><strong>Momentum:</strong> accumulate velocity in gradient direction. Avoids oscillation, faster convergence.</p>
+                        <p><strong>Adam (Adaptive Moment Estimation):</strong> combines momentum + RMSprop. Adapts learning rate per parameter. Default choice for most problems. But it can overfit — some researchers prefer SGD with momentum for final training runs.</p>
+                        <p><strong>Learning rate:</strong> the most important hyperparameter. Too high → diverge. Too low → never converge. Use learning rate schedulers (warmup, cosine decay).</p>`,
+                        pills:["SGD","Adam","RMSprop","learning rate","momentum","weight decay","scheduler"]
+                    }
+                ]
+            },
+            {
+                id:"p5", label:"05", title:"NLP & Text Processing",
+                sub:"Teaching machines to read — from counts to transformers.",
+                topics:[
+                    {
+                        t:"Bag of Words & CountVectorizer",
+                        d:"The simplest representation — and why it's still used",
+                        detail:`<p>Bag of Words ignores word order and represents a document as a vector of word counts. "I love data. Data is great." becomes a vector over the vocabulary with counts for each word.</p>
+                        <p><code>CountVectorizer()</code> in scikit-learn does this: builds vocabulary from training corpus, then transforms documents to count vectors.</p>
+                        <p><strong>The problem:</strong> "the", "is", "a" appear everywhere but carry no meaning. → Solution: TF-IDF. Also, vocabulary size = dimensionality → sparse, high-dimensional vectors.</p>`,
+                        pills:["CountVectorizer","vocabulary","document-term matrix","word frequency","tokenisation"]
+                    },
+                    {
+                        t:"TF, IDF, TF-IDF",
+                        d:"Weighing words by importance, not just frequency",
+                        detail:`<p><strong>TF (Term Frequency):</strong> how often a word appears in a specific document. count(word, doc) / total_words(doc).</p>
+                        <p><strong>IDF (Inverse Document Frequency):</strong> penalises words that appear in many documents (common words). log(total_docs / docs_containing_word). Words like "the" have near-zero IDF.</p>
+                        <p><strong>TF-IDF = TF × IDF:</strong> high score when a word is frequent in THIS document but rare across ALL documents. Uniqueness × local frequency. Use <code>TfidfVectorizer()</code> in scikit-learn.</p>`,
+                        pills:["TF","IDF","TF-IDF","TfidfVectorizer","document-term matrix","sparse"]
+                    },
+                    {
+                        t:"N-grams",
+                        d:"Capturing word context and phrases",
+                        detail:`<p>Unigrams are single words. Bigrams are pairs: "New York", "not good", "highly recommend". Trigrams are triples. N-grams capture local context that Bag of Words misses.</p>
+                        <p>"not good" as a bigram captures negation. "not" + "good" as separate unigrams destroys the meaning.</p>
+                        <p>Use <code>CountVectorizer(ngram_range=(1,2))</code> to include both unigrams and bigrams. Trade-off: vocabulary explodes (n² combinations), making vectors even sparser and memory heavier.</p>`,
+                        pills:["unigram","bigram","trigram","ngram_range","context window","phrase detection"]
+                    },
+                    {
+                        t:"Sparsity, Sparse Matrix, Dense Matrix",
+                        d:"The memory reality of text data",
+                        detail:`<p>A document-term matrix with 10,000 documents and 50,000 vocabulary words is 10,000 × 50,000 = 500 million cells. But most documents use < 200 unique words. So 99.9% of cells are zero. This is <strong>sparsity</strong>.</p>
+                        <p><strong>Sparse matrix:</strong> stores only non-zero values and their indices. CSR (Compressed Sparse Row) format. Scikit-learn returns these. Memory-efficient but some operations are slower.</p>
+                        <p><strong>Dense matrix:</strong> stores every value including zeros. NumPy arrays. Fast for computation but kills memory on text data.</p>
+                        <p>Rule: keep text data sparse as long as possible. Only call <code>.toarray()</code> when absolutely required.</p>`,
+                        pills:["scipy.sparse","CSR matrix","sparsity","toarray()","memory efficiency","dimensionality"]
+                    },
+                    {
+                        t:"NLTK — Classic NLP toolkit",
+                        d:"Tokenisation, stemming, lemmatisation, POS tagging",
+                        detail:`<p>NLTK is the old guard of NLP. Still essential for understanding fundamentals even if you ultimately use spaCy or transformers.</p>
+                        <p><strong>Tokenisation:</strong> split text into tokens (words, sentences). Not as simple as <code>.split()</code> — handles contractions, punctuation, edge cases.</p>
+                        <p><strong>Stemming:</strong> chop word to root by rule (running → run, studies → studi). Fast but crude. Porter stemmer, Snowball stemmer.</p>
+                        <p><strong>Lemmatisation:</strong> map to dictionary base form (studies → study, better → good). Requires POS tags. Linguistically accurate but slower.</p>
+                        <p><strong>Stopword removal:</strong> filter common meaningless words from your vocabulary before vectorising.</p>`,
+                        pills:["tokenise","stemming","lemmatisation","POS tagging","stopwords","word_tokenize","FreqDist"]
+                    },
+                    {
+                        t:"Named Entity Recognition (NER)",
+                        d:"Extracting who, what, where from text",
+                        detail:`<p>NER identifies and classifies named entities: PERSON (Elon Musk), ORG (Tesla), GPE (California), DATE (January 2024), MONEY ($5 billion), etc.</p>
+                        <p><strong>How it works:</strong> sequence labelling — each token gets a tag. BIO tagging scheme: B-ORG (beginning of org), I-ORG (inside org), O (outside entity).</p>
+                        <p><strong>Tools:</strong> spaCy (fast, production-ready), <code>nlp(text).ents</code> gives you all entities. NLTK has <code>ne_chunk()</code> but spaCy is superior. For custom entities, fine-tune a BERT-based model with labelled data.</p>
+                        <p>NER is the backbone of information extraction, knowledge graph building, and document classification.</p>`,
+                        pills:["spaCy","BIO tagging","PERSON","ORG","GPE","ne_chunk","fine-tuning BERT"]
+                    }
+                ]
+            },
+            {
+                id:"p6", label:"06", title:"Computer Vision with OpenCV",
+                sub:"Teaching machines to see — pixels as features.",
+                topics:[
+                    {
+                        t:"OpenCV Fundamentals",
+                        d:"Images are matrices. Always.",
+                        detail:`<p>An image is a NumPy array. A grayscale 256×256 image is a (256, 256) array of uint8 values 0-255. An RGB image is (256, 256, 3). A video is a sequence of frames — each frame is an image.</p>
+                        <p><strong>Critical gotcha:</strong> OpenCV loads images in BGR order, not RGB. When displaying with matplotlib, always convert: <code>cv2.cvtColor(img, cv2.COLOR_BGR2RGB)</code>.</p>
+                        <p><strong>Core operations:</strong> resize (<code>cv2.resize</code>), blur (Gaussian, median), edge detection (Canny), thresholding, contour detection, drawing shapes/text on images.</p>
+                        <p>OpenCV is pre-processing infrastructure. The CNN does the learning. OpenCV makes the data usable.</p>`,
+                        pills:["cv2.imread","BGR vs RGB","cv2.resize","Gaussian blur","Canny","threshold","contours"]
+                    },
+                    {
+                        t:"Image as Feature Vector",
+                        d:"From pixels to ML-ready data",
+                        detail:`<p>A 28×28 grayscale image → flatten to 784-dimensional vector → input to a Dense neural network. This is how early image classifiers worked (and still works for simple cases).</p>
+                        <p><strong>Problem:</strong> spatial relationships destroyed. A pixel at position (10,10) has no relationship to its neighbour at (11,10) when flattened. → Solution: Convolutional Neural Networks (CNNs) which preserve spatial structure using sliding filters.</p>
+                        <p><strong>Normalisation:</strong> always divide pixel values by 255.0 to get [0,1] range. Neural networks are sensitive to input scale.</p>`,
+                        pills:["flatten","normalise /255","augmentation","ImageDataGenerator","cv2.resize","CNN input shape"]
+                    },
+                    {
+                        t:"Morphological Operations",
+                        d:"Erosion, dilation, opening, closing",
+                        detail:`<p>Morphological operations process images based on shape. They use a structuring element (kernel) that slides over the image.</p>
+                        <p><strong>Erosion:</strong> shrinks foreground — removes noise, separates touching objects.</p>
+                        <p><strong>Dilation:</strong> expands foreground — fills small holes, connects broken lines.</p>
+                        <p><strong>Opening = erosion then dilation:</strong> removes small noise. <strong>Closing = dilation then erosion:</strong> fills small holes. Used heavily in document scanning, medical imaging, OCR preprocessing.</p>`,
+                        pills:["erosion","dilation","opening","closing","structuring element","cv2.morphologyEx"]
+                    }
+                ]
+            },
+            {
+                id:"p7", label:"07", title:"Model Evaluation & Validation",
+                sub:"Building a model is 20% of the work. Evaluating it correctly is 80%.",
+                topics:[
+                    {
+                        t:"Cross-Validation (deep)",
+                        d:"K-fold, stratified, time-series — choose wisely",
+                        detail:`<p>Single train-test split gives you a high-variance estimate of model performance. Cross-validation averages across multiple splits for a stable estimate.</p>
+                        <p><strong>K-Fold:</strong> split data into K folds. Train on K-1, test on 1. Rotate. Average the K scores. Standard for most problems.</p>
+                        <p><strong>Stratified K-Fold:</strong> preserves class distribution in each fold. Essential for imbalanced datasets. If you have 5% positive class and don't stratify, some folds might have 0% positives.</p>
+                        <p><strong>TimeSeriesSplit:</strong> for time-series data. Train only on past, test on future. Never shuffle time-series data — that's leakage.</p>`,
+                        pills:["KFold","StratifiedKFold","TimeSeriesSplit","LOOCV","cross_val_score","overfitting detection"]
+                    },
+                    {
+                        t:"Confusion Matrix & Metrics",
+                        d:"Beyond accuracy — precision, recall, F1",
+                        detail:`<p><strong>Accuracy:</strong> correct predictions / total. Misleading on imbalanced datasets. 99% accuracy on 99% majority class = useless model.</p>
+                        <p><strong>Precision:</strong> of all predicted positives, how many were actually positive? TP/(TP+FP). Optimise when false positives are costly (spam filter catching legitimate email).</p>
+                        <p><strong>Recall (Sensitivity):</strong> of all actual positives, how many did we catch? TP/(TP+FN). Optimise when false negatives are costly (cancer screening missing a patient).</p>
+                        <p><strong>F1:</strong> harmonic mean of precision and recall. Use when both matter. ROC-AUC for ranking models. PR-AUC for imbalanced datasets.</p>`,
+                        pills:["precision","recall","F1","ROC-AUC","PR-AUC","confusion matrix","TP/FP/TN/FN"]
+                    }
+                ]
+            },
+            {
+                id:"p8", label:"08", title:"Production & MLOps Mindset",
+                sub:"A model in a notebook is not a product.",
+                topics:[
+                    {
+                        t:"Feature Engineering Pipeline",
+                        d:"Reproducible, leakage-free, deployable",
+                        detail:`<p>All your feature engineering must be encapsulated in a Pipeline that can be serialised, versioned, and deployed. If your notebook has manual transformations outside a Pipeline, you'll have training-serving skew — the production system transforms data differently than training did.</p>
+                        <p><strong>Serialise with joblib:</strong> <code>joblib.dump(pipeline, 'model_v1.pkl')</code>. Load in production: <code>joblib.load('model_v1.pkl')</code>. The entire preprocessing + model is one object.</p>
+                        <p>Version your pipelines. Track experiments with MLflow. Log parameters, metrics, and artefacts. Future-you will thank present-you.</p>`,
+                        pills:["joblib","MLflow","versioning","training-serving skew","artefacts","reproducibility"]
+                    },
+                    {
+                        t:"Class Imbalance",
+                        d:"SMOTE, class_weight, threshold tuning",
+                        detail:`<p>Real datasets are almost never balanced. Fraud (0.1% positive), disease (2% positive), churn (5-10%). A naive model predicts majority class 100% of the time and gets 99% accuracy.</p>
+                        <p><strong>Oversampling — SMOTE:</strong> synthesise minority class samples by interpolating between existing examples. Apply ONLY to training data inside your pipeline.</p>
+                        <p><strong>class_weight='balanced':</strong> tells the algorithm to penalise minority class errors more. Simple, often effective first step.</p>
+                        <p><strong>Threshold tuning:</strong> default threshold is 0.5. Shift it based on the precision-recall trade-off your business needs.</p>`,
+                        pills:["SMOTE","class_weight","oversampling","undersampling","precision-recall","threshold"]
+                    }
+                ]
+            }
+        ];
+
+        const roadmap = document.querySelector('.roadmap');
+        let activeDetail = null;
+        let activeCard = null;
+
+        phases.forEach((phase, phaseIndex) => {
+            const div = document.createElement('div');
+            div.className = `phase ${phase.id}`;
+
+            const header = document.createElement('div');
+            header.className = 'phase-header';
+            header.innerHTML = `
+                <div class="phase-badge">${phase.label}</div>
+                <div class="phase-title-group">
+                    <div class="phase-title">${phase.title}</div>
+                    <div class="phase-sub">${phase.sub}</div>
+                </div>
+                <div class="phase-arrow">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M6 9l6 6 6-6"/>
+                    </svg>
+                </div>
+            `;
+
+            const body = document.createElement('div');
+            body.className = 'phase-body';
+
+            const topicsGrid = document.createElement('div');
+            topicsGrid.className = 'topics';
+
+            const detailPanel = document.createElement('div');
+            detailPanel.className = 'detail-panel';
+
+            const detailContent = document.createElement('div');
+            detailContent.className = 'detail-content';
+            detailPanel.appendChild(detailContent);
+
+            header.addEventListener('click', () => {
+                const isOpen = body.classList.contains('open');
+                
+                // Close all other phases
+                document.querySelectorAll('.phase-body.open').forEach(el => {
+                    if (el !== body) {
+                        el.classList.remove('open');
+                        el.previousElementSibling.classList.remove('open');
+                    }
+                });
+
+                body.classList.toggle('open', !isOpen);
+                header.classList.toggle('open', !isOpen);
+                
+                if (isOpen) {
+                    detailPanel.classList.remove('open');
+                    if (activeCard) activeCard.classList.remove('active');
+                }
+            });
+
+            phase.topics.forEach((topic, i) => {
+                const card = document.createElement('div');
+                card.className = 'topic-card';
+                card.innerHTML = `
+                    <div class="tc-title">${topic.t}</div>
+                    <div class="tc-desc">${topic.d}</div>
+                `;
+
+                card.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    
+                    const isActive = detailPanel.classList.contains('open') && activeCard === card;
+                    
+                    // Reset previous active card
+                    if (activeCard) activeCard.classList.remove('active');
+                    
+                    if (isActive) {
+                        detailPanel.classList.remove('open');
+                        activeCard = null;
+                    } else {
+                        card.classList.add('active');
+                        activeCard = card;
+                        detailPanel.classList.add('open');
+                        detailContent.innerHTML = `
+                            <h3>${topic.t}</h3>
+                            ${topic.detail}
+                            <div class="pill-row">${topic.pills.map(p=>`<span class="pill">${p}</span>`).join('')}</div>
+                            <button class="ask-btn" onclick="window.sendPrompt('Deep dive: ${topic.t} in data science — give me code examples and common mistakes')">
+                                Ask for code examples
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M7 17L17 7M17 7H7M17 7V17"/>
+                                </svg>
+                            </button>
+                        `;
+                        
+                        // Smooth scroll to detail panel
+                        setTimeout(() => {
+                            detailPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                        }, 100);
+                    }
+                });
+
+                topicsGrid.appendChild(card);
+            });
+
+            const content = document.createElement('div');
+            content.className = 'phase-content';
+            content.appendChild(topicsGrid);
+            content.appendChild(detailPanel);
+            body.appendChild(content);
+            
+            div.appendChild(header);
+            div.appendChild(body);
+            roadmap.appendChild(div);
+        });
+
+        // Smooth scroll for hero CTA
+        document.querySelector('.hero-cta').addEventListener('click', (e) => {
+            e.preventDefault();
+            document.getElementById('roadmap').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // Placeholder for the ask button functionality
+        window.sendPrompt = (prompt) => {
+            console.log('Sending prompt:', prompt);
+            // This would integrate with your AI chat interface
+            alert('This would open a chat with: ' + prompt);
+        };
+    </script>
+</body>
+</html>
